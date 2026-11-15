@@ -45,7 +45,7 @@ Assets must be named Mandible-Windows.zip / Mandible-macOS.zip / Mandible-Androi
   PROGRESSION RULES ARE IN `docs/progression.md`; how each chapter uses them (core challenges, the rival's race for a core)
   is `docs/level-design.md` section 5. Mutation units: winged ants = `AntType.Flyer`, stingers = flyers with `Mutation.Stinger`,
   `WebAnt`, `Armoured`. Their merged bodies (targets P1-P4) are built by `tools/blender/ant_models.py` `merged()` on the castes' scans
-  (`assets/ants/*_{Flyer,Stinger,WebAnt,Armoured}_*.res`; the stinger body is drawn for each winged ant with `Ant.Sting`, `AntRenderer.BatchOf`; the live portrait too, `Subject.Sting`; a dead stinger still lies as a winged ant);
+  (`assets/ants/*_{Flyer,Stinger,WebAnt,Armoured}_*.res`; the stinger body is drawn for each winged ant with `Ant.Sting`, `AntRenderer.BatchOf`; the live portrait too, `Subject.Sting`, and so do the dead: `FoodSource.Sting`/`Ant.CarrySting`, render only, deliberately NOT in the checksum so 0.16.x peers stay in step);
   the borrowed anatomy is marked per vertex in CUSTOM0.y (silk, shell, bands, velvet, fly eye) and coloured by the Ant shader. Chapter 5's fly: `MutagenProps.IsFly`,
   `assets/mutation/fly`, `fly_hub`. Build record: `docs/art-targets/README-mutation-units.md`. Mutation VFX: `src/Render/MutationBurst.cs` (burst, cracks, sky beam), sounds `mutate`/`mutate_queen` (`tools/gen_audio.py mutate`).
 - Body parts (`Parts.cs`, progression.md 1c): every mutation ant hatched costs one part of its insect, so a brood costs its squad size
